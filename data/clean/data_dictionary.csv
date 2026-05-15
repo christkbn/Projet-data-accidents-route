@@ -1,0 +1,41 @@
+variable,dtype,missing_rate,description
+Num_Acc,object,0.0,"Identifiant unique de l'accident, non utilisé comme variable explicative."
+jour,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+mois,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+an,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+heure,Int64,0.0,Heure extraite de la variable horaire BAAC.
+tranche_horaire,string,0.0,Tranche de la journée construite à partir de l'heure.
+accident_nuit,int64,0.0,Indicateur valant 1 pour les accidents de nuit.
+saison,object,0.0,Saison construite à partir du mois.
+lum,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+agg,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+int,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+atm,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+col,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+lat,float64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+long,float64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+catr,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+circ,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+nbv,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+prof,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+plan,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+surf,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+infra,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+situ,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+vma,Int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+nb_usagers,float64,0.0,Nombre d'usagers impliqués dans l'accident.
+age_moyen,float64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+age_min,float64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+age_max,float64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+part_hommes,float64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+presence_pieton,int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+presence_conducteur,int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+presence_passager,int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+presence_jeune,int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+presence_senior,int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+nb_vehicules,float64,0.0,Nombre de véhicules rattachés à l'accident.
+presence_moto,int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+presence_voiture,int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+presence_poids_lourd,int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+presence_transport_commun,int64,0.0,Variable issue des fichiers BAAC ou d'une agrégation documentée.
+gravite_accident,int64,0.0,"Cible reconstruite au niveau accident : 0 léger, 1 grave non mortel, 2 mortel."

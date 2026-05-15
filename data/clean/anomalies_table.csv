@@ -1,0 +1,21 @@
+table,anomaly_type,description,n_rows,action
+caracteristiques,dimensions,56530 lignes et 14 colonnes,56530,Information de contrôle.
+caracteristiques,missing_Num_Acc,Nombre de lignes sans Num_Acc.,0,À contrôler avant jointure.
+caracteristiques,duplicated_Num_Acc,Nombre de lignes dont le Num_Acc est déjà présent plus haut.,11,Les tables au niveau accident sont dédupliquées en gardant la première occurrence.
+caracteristiques,missing_values,Nombre total de cellules vides détectées.,573,Documenté ; traitement variable par variable dans les étapes suivantes.
+caracteristiques,special_codes,"Nombre de cellules contenant -1, 0, point ou chaîne vide.",602,Codes spéciaux documentés sans suppression automatique.
+lieux,dimensions,56525 lignes et 19 colonnes,56525,Information de contrôle.
+lieux,missing_Num_Acc,Nombre de lignes sans Num_Acc.,0,À contrôler avant jointure.
+lieux,duplicated_Num_Acc,Nombre de lignes dont le Num_Acc est déjà présent plus haut.,7,Les tables au niveau accident sont dédupliquées en gardant la première occurrence.
+lieux,missing_values,Nombre total de cellules vides détectées.,112360,Documenté ; traitement variable par variable dans les étapes suivantes.
+lieux,special_codes,"Nombre de cellules contenant -1, 0, point ou chaîne vide.",392334,Codes spéciaux documentés sans suppression automatique.
+vehicules,dimensions,97365 lignes et 10 colonnes,97365,Information de contrôle.
+vehicules,missing_column,La colonne Num_Acc est absente.,97365,La table sera rattachée au niveau accident via id_vehicule si possible.
+vehicules,missing_values,Nombre total de cellules vides détectées.,96621,Documenté ; traitement variable par variable dans les étapes suivantes.
+vehicules,special_codes,"Nombre de cellules contenant -1, 0, point ou chaîne vide.",221122,Codes spéciaux documentés sans suppression automatique.
+usagers,dimensions,129189 lignes et 15 colonnes,129189,Information de contrôle.
+usagers,missing_Num_Acc,Nombre de lignes sans Num_Acc.,0,À contrôler avant jointure.
+usagers,duplicated_Num_Acc,Nombre de lignes dont le Num_Acc est déjà présent plus haut.,72668,Les tables au niveau accident sont dédupliquées en gardant la première occurrence.
+usagers,missing_values,Nombre total de cellules vides détectées.,3067,Documenté ; traitement variable par variable dans les étapes suivantes.
+usagers,special_codes,"Nombre de cellules contenant -1, 0, point ou chaîne vide.",646546,Codes spéciaux documentés sans suppression automatique.
+accidents_clean,missing_target,Accidents sans gravité exploitable après agrégation des usagers.,1,Exclus de accidents_clean.csv et documentés ici.
