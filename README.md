@@ -1,93 +1,201 @@
-# projet-data-accidents-route
+# Modélisation du niveau de gravité des accidents corporels
 
+Projet data Python du DU Python 2025-2026 consacré à la modélisation du niveau de gravité des accidents corporels de la circulation routière avec les données BAAC 2021.
 
+## Problématique
 
-## Getting started
+Quels facteurs permettent d'expliquer et de prédire le niveau de gravité d'un accident corporel de la circulation routière ?
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+La cible du projet est `gravite_accident` :
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- `0` : accident léger ;
+- `1` : accident grave non mortel ;
+- `2` : accident mortel.
 
-## Add your files
+## Membres du groupe
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+- Esther Koffi - Traitement des données et construction de la base finale
+- Lotoli Tankoano - Analyse descriptive et économétrie
+- Christian Kobon - Machine Learning et mise en production Streamlit
 
+## Modalités de rendu
+
+Le projet est à rendre via un dépôt GitLab clonable par l'équipe pédagogique. Le dépôt sera cloné le 01/06. Le rendu comprend les notebooks des différentes UE, l'application Streamlit et une vidéo de présentation de 5 minutes maximum.
+
+Le projet permet l'évaluation des UE suivantes :
+
+- Traitement de données ;
+- Économétrie ;
+- Machine Learning ;
+- Mise en production.
+
+## Données utilisées
+
+Les données principales sont les fichiers BAAC 2021 :
+
+- `data/raw/caracteristiques-2021.txt`
+- `data/raw/lieux-2021.xls`
+- `data/raw/vehicules-2021.csv`
+- `data/raw/usagers-2021.csv`
+
+Les fichiers sont reliés principalement par `Num_Acc`. Les tables véhicules et usagers peuvent aussi être rapprochées avec `id_vehicule`.
+
+## Structure du dépôt
+
+```text
+.
+├── README.md
+├── CAHIER_DES_CHARGES_CODEX.md
+├── requirements.txt
+├── data/
+│   ├── raw/
+│   └── clean/
+├── traitement_donnees/
+├── econometrie/
+├── machine_learning/
+├── mise_en_production/
+├── src/
+├── outputs/
+└── presentation/
 ```
-cd existing_repo
-git remote add origin https://gitlab.etu.umontpellier.fr/e20230005759/projet-data-accidents-route.git
-git branch -M main
-git push -uf origin main
+
+## Méthodologie
+
+1. Charger et auditer les quatre fichiers BAAC.
+2. Construire la cible `gravite_accident` au niveau `Num_Acc`.
+3. Agréger les usagers et véhicules au niveau accident.
+4. Produire `data/clean/accidents_clean.csv`.
+5. Réaliser les analyses descriptives et économétriques.
+6. Tester plusieurs modèles de classification supervisée.
+7. Présenter les résultats dans une application Streamlit.
+
+## Choix de la variable cible
+
+La variable cible utilisée dans ce projet est `gravite_accident`. Elle n'est pas directement présente dans les fichiers bruts BAAC sous cette forme. Elle a été créée à partir de la variable `grav` disponible dans la table `usagers`.
+
+Ce choix est nécessaire car `grav` décrit la gravité au niveau d'un usager, alors que la problématique du projet porte sur la gravité globale d'un accident. Un même accident peut impliquer plusieurs usagers avec des niveaux de gravité différents. Il n'est donc pas correct de modéliser directement `grav` sans passer au niveau accident.
+
+La variable `gravite_accident` a été construite au niveau `Num_Acc` selon la gravité maximale observée parmi les usagers impliqués :
+
+- `2` : accident mortel si au moins un usager est tué ;
+- `1` : accident grave non mortel si aucun usager n'est tué mais au moins un usager est blessé hospitalisé ;
+- `0` : accident léger si aucun usager n'est tué, aucun usager n'est blessé hospitalisé, mais au moins un usager est blessé léger.
+
+Cette variable devient donc la cible de classification supervisée, car elle correspond exactement à l'objectif du projet : expliquer et prédire le niveau de gravité d'un accident corporel.
+
+## Variables créées pour l'analyse
+
+Plusieurs variables ont été créées afin de transformer les données brutes en une base exploitable au niveau accident. Ces variables ne remplacent pas les données d'origine : elles les résument ou les enrichissent pour répondre à la problématique.
+
+Les variables temporelles ont été créées à partir de la date et de l'heure de l'accident :
+
+- `heure` : heure extraite de la variable horaire ;
+- `tranche_horaire` : moment de la journée, par exemple nuit, matin, après-midi ou soir ;
+- `accident_nuit` : indicateur permettant d'identifier les accidents de nuit ;
+- `saison` : saison de l'accident, construite à partir du mois.
+
+Ces variables permettent d'étudier si la gravité varie selon le moment de la journée ou la période de l'année.
+
+Les variables liées aux usagers ont été créées par agrégation de la table `usagers`, car cette table contient plusieurs lignes par accident :
+
+- `nb_usagers` : nombre de personnes impliquées ;
+- `age_moyen`, `age_min`, `age_max` : résumé de l'âge des usagers ;
+- `part_hommes` : part d'hommes parmi les usagers ;
+- `presence_pieton` : présence d'au moins un piéton ;
+- `presence_conducteur` : présence d'au moins un conducteur ;
+- `presence_passager` : présence d'au moins un passager ;
+- `presence_jeune` : présence d'au moins un usager jeune ;
+- `presence_senior` : présence d'au moins un usager senior.
+
+Ces variables permettent de représenter la composition humaine de l'accident sans créer plusieurs lignes pour un même `Num_Acc`.
+
+Les variables liées aux véhicules ont été créées par agrégation de la table `vehicules` :
+
+- `nb_vehicules` : nombre de véhicules impliqués ;
+- `presence_moto` : présence d'au moins une moto ;
+- `presence_voiture` : présence d'au moins une voiture ;
+- `presence_poids_lourd` : présence d'au moins un poids lourd ;
+- `presence_transport_commun` : présence d'au moins un véhicule de transport en commun.
+
+Ces variables permettent de tenir compte du type de véhicules impliqués, tout en conservant une seule ligne par accident. Elles sont utiles pour l'analyse descriptive, l'économétrie et les modèles de machine learning.
+
+## Constats sur les données - Esther Koffi
+
+Dans le cadre de la partie traitement des données, Esther Koffi a réalisé un premier audit des fichiers BAAC 2021. Plusieurs constats importants ont été faits avant la construction de la base finale.
+
+Les quatre fichiers fournis n'ont pas le même format :
+
+- `caracteristiques-2021.txt` est un fichier texte tabulé ;
+- `lieux-2021.xls` est un fichier Excel ;
+- `vehicules-2021.csv` utilise le séparateur `;` ;
+- `usagers-2021.csv` utilise le séparateur `,`.
+
+Les dimensions initiales observées sont les suivantes :
+
+```text
+caracteristiques : 56 530 lignes, 14 colonnes
+lieux             : 56 525 lignes, 19 colonnes
+vehicules         : 97 365 lignes, 10 colonnes
+usagers           : 129 189 lignes, 15 colonnes
 ```
 
-## Integrate with your tools
+Un point important concerne les clés de jointure. Les tables `caracteristiques`, `lieux` et `usagers` contiennent `Num_Acc`, mais le fichier `vehicules-2021.csv` fourni ne contient pas cette colonne. Les véhicules ont donc été rattachés aux accidents à partir de `id_vehicule`, en passant par la table `usagers`, puis agrégés au niveau accident.
 
-* [Set up project integrations](https://gitlab.etu.umontpellier.fr/e20230005759/projet-data-accidents-route/-/settings/integrations)
+Des anomalies et points de vigilance ont été identifiés :
 
-## Collaborate with your team
+- présence de valeurs manquantes ;
+- présence de codes spéciaux comme `-1`, `0`, `.`, ou cellules vides ;
+- 11 doublons de `Num_Acc` dans `caracteristiques` ;
+- 7 doublons de `Num_Acc` dans `lieux` ;
+- nécessité de normaliser `id_vehicule` pour relier correctement usagers et véhicules ;
+- nécessité de reconstruire la gravité au niveau accident, car `grav` est une variable au niveau usager.
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+La variable cible `gravite_accident` a été reconstruite au niveau `Num_Acc` selon la règle suivante :
 
-## Test and Deploy
+- `0` : accident léger ;
+- `1` : accident grave non mortel ;
+- `2` : accident mortel.
 
-Use the built-in continuous integration in GitLab.
+La base finale obtenue contient :
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+```text
+accidents_clean.csv : 56 518 lignes, 40 colonnes
+Num_Acc distincts   : 56 518
+doublons Num_Acc    : 0
+```
 
-***
+La distribution de la variable cible est :
 
-# Editing this README
+```text
+0 = accident léger  : 36 965
+1 = accident grave  : 16 521
+2 = accident mortel : 3 032
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Ce résultat montre que les données sont exploitables, mais qu'elles nécessitent un vrai travail de préparation avant l'analyse et la modélisation. On observe également un déséquilibre des classes, notamment parce que les accidents mortels sont beaucoup moins nombreux que les accidents légers. Pour la partie machine learning, il faudra donc éviter de juger les modèles uniquement avec l'accuracy et privilégier aussi le F1-score macro et le recall macro.
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+```bash
+pip install -r requirements.txt
+```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Lancement des notebooks
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+```bash
+jupyter notebook
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## Lancement de Streamlit
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+```bash
+streamlit run mise_en_production/app.py
+```
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## Résultats principaux
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Cette section sera complétée après le traitement des données, l'analyse descriptive, l'économétrie et le machine learning.
 
-## License
-For open source projects, say how it is licensed.
+## Limites
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Cette section sera complétée après l'analyse des anomalies, des variables disponibles et des performances des modèles.
