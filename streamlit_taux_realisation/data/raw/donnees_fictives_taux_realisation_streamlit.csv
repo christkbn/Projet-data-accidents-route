@@ -1,0 +1,97 @@
+﻿annee;mois;semaine;date_debut;date_fin;constructeur;modele;type_produit;prevision;ventes;ecart_volume;taux_realisation;statut;priorite
+2026;Avril;S14;2026-03-30;2026-04-05;Apple;iPhone 15;Neuf;784;695;-89;88.6;Écart faible volume;Faible
+2026;Avril;S14;2026-03-30;2026-04-05;Apple;iPhone 15 Pro;Neuf;383;358;-25;93.5;Conforme;Faible
+2026;Avril;S14;2026-03-30;2026-04-05;Apple;iPhone 14 reconditionné;Reconditionné;361;389;28;107.8;Conforme;Faible
+2026;Avril;S14;2026-03-30;2026-04-05;Samsung;Galaxy A55;Neuf;664;598;-66;90.1;Conforme;Faible
+2026;Avril;S14;2026-03-30;2026-04-05;Samsung;Galaxy S24;Neuf;408;362;-46;88.7;Écart faible volume;Faible
+2026;Avril;S14;2026-03-30;2026-04-05;Samsung;Galaxy A35 reconditionné;Reconditionné;233;238;5;102.1;Conforme;Faible
+2026;Avril;S14;2026-03-30;2026-04-05;Xiaomi;Redmi Note 13;Neuf;441;409;-32;92.7;Conforme;Faible
+2026;Avril;S14;2026-03-30;2026-04-05;Xiaomi;Xiaomi 14;Neuf;242;245;3;101.2;Conforme;Faible
+2026;Avril;S14;2026-03-30;2026-04-05;Honor;Honor 90;Neuf;197;201;4;102.0;Conforme;Faible
+2026;Avril;S14;2026-03-30;2026-04-05;Honor;Honor Magic6 Lite;Neuf;325;287;-38;88.3;Écart faible volume;Faible
+2026;Avril;S14;2026-03-30;2026-04-05;Doro;Doro 8100;Neuf;126;132;6;104.8;Conforme;Faible
+2026;Avril;S14;2026-03-30;2026-04-05;Google;Pixel 8a;Neuf;167;153;-14;91.6;Conforme;Faible
+2026;Avril;S15;2026-04-06;2026-04-12;Apple;iPhone 15;Neuf;861;827;-34;96.1;Conforme;Faible
+2026;Avril;S15;2026-04-06;2026-04-12;Apple;iPhone 15 Pro;Neuf;369;333;-36;90.2;Conforme;Faible
+2026;Avril;S15;2026-04-06;2026-04-12;Apple;iPhone 14 reconditionné;Reconditionné;376;396;20;105.3;Conforme;Faible
+2026;Avril;S15;2026-04-06;2026-04-12;Samsung;Galaxy A55;Neuf;660;543;-117;82.3;Sous-réalisation significative;Moyenne
+2026;Avril;S15;2026-04-06;2026-04-12;Samsung;Galaxy S24;Neuf;427;475;48;111.2;Écart faible volume;Faible
+2026;Avril;S15;2026-04-06;2026-04-12;Samsung;Galaxy A35 reconditionné;Reconditionné;248;257;9;103.6;Conforme;Faible
+2026;Avril;S15;2026-04-06;2026-04-12;Xiaomi;Redmi Note 13;Neuf;557;573;16;102.9;Conforme;Faible
+2026;Avril;S15;2026-04-06;2026-04-12;Xiaomi;Xiaomi 14;Neuf;259;264;5;101.9;Conforme;Faible
+2026;Avril;S15;2026-04-06;2026-04-12;Honor;Honor 90;Neuf;228;203;-25;89.0;Écart faible volume;Faible
+2026;Avril;S15;2026-04-06;2026-04-12;Honor;Honor Magic6 Lite;Neuf;283;269;-14;95.1;Conforme;Faible
+2026;Avril;S15;2026-04-06;2026-04-12;Doro;Doro 8100;Neuf;105;98;-7;93.3;Conforme;Faible
+2026;Avril;S15;2026-04-06;2026-04-12;Google;Pixel 8a;Neuf;158;150;-8;94.9;Conforme;Faible
+2026;Avril;S16;2026-04-13;2026-04-19;Apple;iPhone 15;Neuf;808;952;144;117.8;Sur-réalisation significative;Moyenne
+2026;Avril;S16;2026-04-13;2026-04-19;Apple;iPhone 15 Pro;Neuf;405;377;-28;93.1;Conforme;Faible
+2026;Avril;S16;2026-04-13;2026-04-19;Apple;iPhone 14 reconditionné;Reconditionné;328;380;52;115.9;Écart faible volume;Faible
+2026;Avril;S16;2026-04-13;2026-04-19;Samsung;Galaxy A55;Neuf;644;519;-125;80.6;Sous-réalisation significative;Moyenne
+2026;Avril;S16;2026-04-13;2026-04-19;Samsung;Galaxy S24;Neuf;392;414;22;105.6;Conforme;Faible
+2026;Avril;S16;2026-04-13;2026-04-19;Samsung;Galaxy A35 reconditionné;Reconditionné;237;233;-4;98.3;Conforme;Faible
+2026;Avril;S16;2026-04-13;2026-04-19;Xiaomi;Redmi Note 13;Neuf;588;608;20;103.4;Conforme;Faible
+2026;Avril;S16;2026-04-13;2026-04-19;Xiaomi;Xiaomi 14;Neuf;244;255;11;104.5;Conforme;Faible
+2026;Avril;S16;2026-04-13;2026-04-19;Honor;Honor 90;Neuf;240;256;16;106.7;Conforme;Faible
+2026;Avril;S16;2026-04-13;2026-04-19;Honor;Honor Magic6 Lite;Neuf;288;256;-32;88.9;Écart faible volume;Faible
+2026;Avril;S16;2026-04-13;2026-04-19;Doro;Doro 8100;Neuf;114;108;-6;94.7;Conforme;Faible
+2026;Avril;S16;2026-04-13;2026-04-19;Google;Pixel 8a;Neuf;166;184;18;110.8;Écart faible volume;Faible
+2026;Avril;S17;2026-04-20;2026-04-26;Apple;iPhone 15;Neuf;871;1019;148;117.0;Sur-réalisation significative;Moyenne
+2026;Avril;S17;2026-04-20;2026-04-26;Apple;iPhone 15 Pro;Neuf;444;433;-11;97.5;Conforme;Faible
+2026;Avril;S17;2026-04-20;2026-04-26;Apple;iPhone 14 reconditionné;Reconditionné;394;397;3;100.8;Conforme;Faible
+2026;Avril;S17;2026-04-20;2026-04-26;Samsung;Galaxy A55;Neuf;590;445;-145;75.4;Sous-réalisation significative;Moyenne
+2026;Avril;S17;2026-04-20;2026-04-26;Samsung;Galaxy S24;Neuf;444;419;-25;94.4;Conforme;Faible
+2026;Avril;S17;2026-04-20;2026-04-26;Samsung;Galaxy A35 reconditionné;Reconditionné;270;310;40;114.8;Écart faible volume;Faible
+2026;Avril;S17;2026-04-20;2026-04-26;Xiaomi;Redmi Note 13;Neuf;514;479;-35;93.2;Conforme;Faible
+2026;Avril;S17;2026-04-20;2026-04-26;Xiaomi;Xiaomi 14;Neuf;276;277;1;100.4;Conforme;Faible
+2026;Avril;S17;2026-04-20;2026-04-26;Honor;Honor 90;Neuf;199;177;-22;88.9;Écart faible volume;Faible
+2026;Avril;S17;2026-04-20;2026-04-26;Honor;Honor Magic6 Lite;Neuf;282;291;9;103.2;Conforme;Faible
+2026;Avril;S17;2026-04-20;2026-04-26;Doro;Doro 8100;Neuf;131;129;-2;98.5;Conforme;Faible
+2026;Avril;S17;2026-04-20;2026-04-26;Google;Pixel 8a;Neuf;161;156;-5;96.9;Conforme;Faible
+2026;Mai;S18;2026-04-27;2026-05-03;Apple;iPhone 15;Neuf;910;1096;186;120.4;Sur-réalisation significative;Moyenne
+2026;Mai;S18;2026-04-27;2026-05-03;Apple;iPhone 15 Pro;Neuf;487;529;42;108.6;Conforme;Faible
+2026;Mai;S18;2026-04-27;2026-05-03;Apple;iPhone 14 reconditionné;Reconditionné;314;342;28;108.9;Conforme;Faible
+2026;Mai;S18;2026-04-27;2026-05-03;Samsung;Galaxy A55;Neuf;670;676;6;100.9;Conforme;Faible
+2026;Mai;S18;2026-04-27;2026-05-03;Samsung;Galaxy S24;Neuf;416;430;14;103.4;Conforme;Faible
+2026;Mai;S18;2026-04-27;2026-05-03;Samsung;Galaxy A35 reconditionné;Reconditionné;240;240;0;100.0;Conforme;Faible
+2026;Mai;S18;2026-04-27;2026-05-03;Xiaomi;Redmi Note 13;Neuf;529;587;58;111.0;Écart faible volume;Faible
+2026;Mai;S18;2026-04-27;2026-05-03;Xiaomi;Xiaomi 14;Neuf;272;257;-15;94.5;Conforme;Faible
+2026;Mai;S18;2026-04-27;2026-05-03;Honor;Honor 90;Neuf;227;209;-18;92.1;Conforme;Faible
+2026;Mai;S18;2026-04-27;2026-05-03;Honor;Honor Magic6 Lite;Neuf;354;385;31;108.8;Conforme;Faible
+2026;Mai;S18;2026-04-27;2026-05-03;Doro;Doro 8100;Neuf;117;121;4;103.4;Conforme;Faible
+2026;Mai;S18;2026-04-27;2026-05-03;Google;Pixel 8a;Neuf;191;175;-16;91.6;Conforme;Faible
+2026;Mai;S19;2026-05-04;2026-05-10;Apple;iPhone 15;Neuf;872;880;8;100.9;Conforme;Faible
+2026;Mai;S19;2026-05-04;2026-05-10;Apple;iPhone 15 Pro;Neuf;472;475;3;100.6;Conforme;Faible
+2026;Mai;S19;2026-05-04;2026-05-10;Apple;iPhone 14 reconditionné;Reconditionné;317;306;-11;96.5;Conforme;Faible
+2026;Mai;S19;2026-05-04;2026-05-10;Samsung;Galaxy A55;Neuf;565;623;58;110.3;Écart faible volume;Faible
+2026;Mai;S19;2026-05-04;2026-05-10;Samsung;Galaxy S24;Neuf;495;534;39;107.9;Conforme;Faible
+2026;Mai;S19;2026-05-04;2026-05-10;Samsung;Galaxy A35 reconditionné;Reconditionné;258;227;-31;88.0;Écart faible volume;Faible
+2026;Mai;S19;2026-05-04;2026-05-10;Xiaomi;Redmi Note 13;Neuf;598;546;-52;91.3;Conforme;Faible
+2026;Mai;S19;2026-05-04;2026-05-10;Xiaomi;Xiaomi 14;Neuf;223;189;-34;84.8;Écart faible volume;Faible
+2026;Mai;S19;2026-05-04;2026-05-10;Honor;Honor 90;Neuf;204;217;13;106.4;Conforme;Faible
+2026;Mai;S19;2026-05-04;2026-05-10;Honor;Honor Magic6 Lite;Neuf;347;316;-31;91.1;Conforme;Faible
+2026;Mai;S19;2026-05-04;2026-05-10;Doro;Doro 8100;Neuf;125;126;1;100.8;Conforme;Faible
+2026;Mai;S19;2026-05-04;2026-05-10;Google;Pixel 8a;Neuf;176;192;16;109.1;Conforme;Faible
+2026;Mai;S20;2026-05-11;2026-05-17;Apple;iPhone 15;Neuf;810;754;-56;93.1;Conforme;Faible
+2026;Mai;S20;2026-05-11;2026-05-17;Apple;iPhone 15 Pro;Neuf;450;475;25;105.6;Conforme;Faible
+2026;Mai;S20;2026-05-11;2026-05-17;Apple;iPhone 14 reconditionné;Reconditionné;342;328;-14;95.9;Conforme;Faible
+2026;Mai;S20;2026-05-11;2026-05-17;Samsung;Galaxy A55;Neuf;744;771;27;103.6;Conforme;Faible
+2026;Mai;S20;2026-05-11;2026-05-17;Samsung;Galaxy S24;Neuf;449;451;2;100.4;Conforme;Faible
+2026;Mai;S20;2026-05-11;2026-05-17;Samsung;Galaxy A35 reconditionné;Reconditionné;248;231;-17;93.1;Conforme;Faible
+2026;Mai;S20;2026-05-11;2026-05-17;Xiaomi;Redmi Note 13;Neuf;528;455;-73;86.2;Écart faible volume;Faible
+2026;Mai;S20;2026-05-11;2026-05-17;Xiaomi;Xiaomi 14;Neuf;236;191;-45;80.9;Écart faible volume;Faible
+2026;Mai;S20;2026-05-11;2026-05-17;Honor;Honor 90;Neuf;207;214;7;103.4;Conforme;Faible
+2026;Mai;S20;2026-05-11;2026-05-17;Honor;Honor Magic6 Lite;Neuf;305;335;30;109.8;Conforme;Faible
+2026;Mai;S20;2026-05-11;2026-05-17;Doro;Doro 8100;Neuf;139;125;-14;89.9;Écart faible volume;Faible
+2026;Mai;S20;2026-05-11;2026-05-17;Google;Pixel 8a;Neuf;178;185;7;103.9;Conforme;Faible
+2026;Mai;S21;2026-05-18;2026-05-24;Apple;iPhone 15;Neuf;775;707;-68;91.2;Conforme;Faible
+2026;Mai;S21;2026-05-18;2026-05-24;Apple;iPhone 15 Pro;Neuf;504;513;9;101.8;Conforme;Faible
+2026;Mai;S21;2026-05-18;2026-05-24;Apple;iPhone 14 reconditionné;Reconditionné;374;416;42;111.2;Écart faible volume;Faible
+2026;Mai;S21;2026-05-18;2026-05-24;Samsung;Galaxy A55;Neuf;722;668;-54;92.5;Conforme;Faible
+2026;Mai;S21;2026-05-18;2026-05-24;Samsung;Galaxy S24;Neuf;413;406;-7;98.3;Conforme;Faible
+2026;Mai;S21;2026-05-18;2026-05-24;Samsung;Galaxy A35 reconditionné;Reconditionné;274;277;3;101.1;Conforme;Faible
+2026;Mai;S21;2026-05-18;2026-05-24;Xiaomi;Redmi Note 13;Neuf;594;619;25;104.2;Conforme;Faible
+2026;Mai;S21;2026-05-18;2026-05-24;Xiaomi;Xiaomi 14;Neuf;291;263;-28;90.4;Conforme;Faible
+2026;Mai;S21;2026-05-18;2026-05-24;Honor;Honor 90;Neuf;231;222;-9;96.1;Conforme;Faible
+2026;Mai;S21;2026-05-18;2026-05-24;Honor;Honor Magic6 Lite;Neuf;366;344;-22;94.0;Conforme;Faible
+2026;Mai;S21;2026-05-18;2026-05-24;Doro;Doro 8100;Neuf;118;117;-1;99.2;Conforme;Faible
+2026;Mai;S21;2026-05-18;2026-05-24;Google;Pixel 8a;Neuf;190;180;-10;94.7;Conforme;Faible

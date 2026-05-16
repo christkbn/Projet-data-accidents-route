@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.streamlit/
+.venv/
+venv/
+env/
+.env
+
+# Fichiers generes par l'application
+streamlit_taux_realisation/data/processed/*.csv
+streamlit_taux_realisation/data/processed/*.xlsx
+
+# Fichiers temporaires locaux
+*.tmp
+~$*
