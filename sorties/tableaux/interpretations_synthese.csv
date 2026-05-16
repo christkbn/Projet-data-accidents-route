@@ -1,0 +1,11 @@
+analyse,interpretation
+distribution_gravite,"Les accidents legers sont majoritaires. Les accidents mortels sont minoritaires, ce qui confirme un desequilibre des classes."
+gravite_luminosite,"Pour luminosite, la modalite 3 presente la part relative la plus elevee d accidents mortels dans les donnees observees."
+gravite_meteo,"Pour meteo, la modalite -1 presente la part relative la plus elevee d accidents mortels dans les donnees observees."
+gravite_agglomeration,"Pour agglomeration, la modalite 1 presente la part relative la plus elevee d accidents mortels dans les donnees observees."
+gravite_categorie de route,"Pour categorie de route, la modalite 5 presente la part relative la plus elevee d accidents mortels dans les donnees observees."
+gravite_surface,"Pour surface, la modalite -1 presente la part relative la plus elevee d accidents mortels dans les donnees observees."
+gravite_vitesse,"Pour vitesse, la modalite 51-80 presente la part relative la plus elevee d accidents mortels dans les donnees observees."
+gravite_tranche horaire,"Pour tranche horaire, la modalite nuit presente la part relative la plus elevee d accidents mortels dans les donnees observees."
+gravite_moto_pieton,"La presence de pietons ou de motos est analysee comme facteur de vulnerabilite potentielle, a comparer avec les resultats du modele logit."
+logit,Le modele logit explique la probabilite qu un accident soit grave ou mortel plutot que leger. Les odds ratios superieurs a 1 indiquent une association positive avec la gravite.

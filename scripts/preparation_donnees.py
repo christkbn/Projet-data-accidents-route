@@ -1,10 +1,10 @@
 """Préparation des données BAAC 2021 au niveau accident.
 
-Le script produit trois fichiers dans ``data/clean`` :
+Le script produit trois fichiers dans ``donnees/propres`` :
 
-- ``accidents_clean.csv`` : base finale avec une ligne par accident ;
-- ``anomalies_table.csv`` : anomalies et contrôles qualité documentés ;
-- ``data_dictionary.csv`` : dictionnaire synthétique de la base finale.
+- ``accidents_propres.csv`` : base finale avec une ligne par accident ;
+- ``table_anomalies.csv`` : anomalies et contrôles qualité documentés ;
+- ``dictionnaire_donnees.csv`` : dictionnaire synthétique de la base finale.
 """
 
 from __future__ import annotations
@@ -17,8 +17,8 @@ import pandas as pd
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-DATA_RAW = ROOT_DIR / "data" / "raw"
-DATA_CLEAN = ROOT_DIR / "data" / "clean"
+DONNEES_BRUTES = ROOT_DIR / "donnees" / "brutes"
+DONNEES_PROPRES = ROOT_DIR / "donnees" / "propres"
 
 SPECIAL_CODES = {"-1", "0", ".", ""}
 REFERENCE_YEAR = 2021
@@ -61,20 +61,20 @@ def read_raw_data() -> dict[str, pd.DataFrame]:
     """Load the four BAAC source files."""
     return {
         "caracteristiques": pd.read_csv(
-            DATA_RAW / "caracteristiques-2021.txt",
+            DONNEES_BRUTES / "caracteristiques-2021.txt",
             sep="\t",
             dtype=str,
             encoding="utf-8",
         ),
-        "lieux": pd.read_excel(DATA_RAW / "lieux-2021.xls", dtype=str),
+        "lieux": pd.read_excel(DONNEES_BRUTES / "lieux-2021.xls", dtype=str),
         "vehicules": pd.read_csv(
-            DATA_RAW / "vehicules-2021.csv",
+            DONNEES_BRUTES / "vehicules-2021.csv",
             sep=";",
             dtype=str,
             encoding="cp1252",
         ),
         "usagers": pd.read_csv(
-            DATA_RAW / "usagers-2021.csv",
+            DONNEES_BRUTES / "usagers-2021.csv",
             sep=",",
             dtype=str,
             encoding="utf-8",
@@ -391,13 +391,13 @@ def build_clean_dataset() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
 
 def main() -> None:
     """Run the full preparation pipeline."""
-    DATA_CLEAN.mkdir(parents=True, exist_ok=True)
+    DONNEES_PROPRES.mkdir(parents=True, exist_ok=True)
     final, anomalies, dictionary = build_clean_dataset()
-    final.to_csv(DATA_CLEAN / "accidents_clean.csv", index=False, encoding="utf-8")
-    anomalies.to_csv(DATA_CLEAN / "anomalies_table.csv", index=False, encoding="utf-8")
-    dictionary.to_csv(DATA_CLEAN / "data_dictionary.csv", index=False, encoding="utf-8")
+    final.to_csv(DONNEES_PROPRES / "accidents_propres.csv", index=False, encoding="utf-8")
+    anomalies.to_csv(DONNEES_PROPRES / "table_anomalies.csv", index=False, encoding="utf-8")
+    dictionary.to_csv(DONNEES_PROPRES / "dictionnaire_donnees.csv", index=False, encoding="utf-8")
 
-    print(f"accidents_clean.csv : {final.shape[0]} lignes, {final.shape[1]} colonnes")
+    print(f"accidents_propres.csv : {final.shape[0]} lignes, {final.shape[1]} colonnes")
     print(f"Doublons Num_Acc : {final.duplicated('Num_Acc').sum()}")
     print("Distribution de gravite_accident :")
     print(final["gravite_accident"].value_counts(dropna=False).sort_index())

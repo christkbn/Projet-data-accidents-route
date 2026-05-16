@@ -1,0 +1,11 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+*.pyc
+.DS_Store
+AGENTS.md
+CAHIER_DES_CHARGES_CODEX.md
+conversation_projet_baac_codex_extrait.txt
+data/
